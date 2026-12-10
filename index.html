@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalika 2026 Scoreboard</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="collegelogo.png" type="image/png">
+</head>
+
+<body>
+
+  <!-- TOP DECORATIVE STRIPE -->
+  <div class="kasavu-top"></div>
+
+  <!-- HEADER -->
+  <header class="fest-header">
+
+    <div class="pookalam-decoration pookalam-left">✿</div>
+    <div class="pookalam-decoration pookalam-right">✿</div>
+
+    <div class="header-content">
+
+      <img src="collegelogo.svg"
+           alt="College Logo"
+           class="college-logo">
+
+      <div class="header-text">
+        <div class="malayalam-title">കലിക 2026</div>
+
+        <h1 class="college-name">
+          Mary Matha Arts & Science College
+        </h1>
+
+        <h2 class="fest-name">
+          Mananthavady
+        </h2>
+
+        <div class="onam-line">
+          <span>✦</span>
+          <span>ഓണം ആഘോഷം 2026</span>
+          <span>✦</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero-section">
+
+    <div class="hero-pattern"></div>
+
+    <div class="hero-content">
+
+      <div class="small-heading">
+        ✿ ONAM CELEBRATIONS ✿
+      </div>
+
+      <h1 class="kalika-title">
+        KALIKA <span>2026</span>
+      </h1>
+
+      <div class="title-decoration">
+        <span></span>
+        ❖
+        <span></span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <main class="container main-container">
+
+    <!-- SCOREBOARD -->
+    <section class="section scoreboard-section">
+
+      <div class="section-heading">
+
+        <div class="section-icon">
+          🏆
+        </div>
+
+        <div>
+          <div class="section-kicker">
+            KALIKA 2026
+          </div>
+
+          <h2 class="section-title">
+            Scoreboard
+          </h2>
+        </div>
+
+        <div class="scoreboard-meta">
+          <div id="lastUpdated" class="last-updated"></div>
+
+          <span class="live-badge">
+            <span class="live-dot"></span>
+            LIVE
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="table-wrapper">
+
+        <table class="score-table">
+
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Department</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+
+          <tbody id="scoreboard"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- EVENT RESULTS -->
+    <section class="section events-section">
+
+      <div class="section-heading">
+
+        <div class="section-icon">
+          🌼
+        </div>
+
+        <div>
+          <div class="section-kicker">
+            KALIKA 2026
+          </div>
+
+          <h2 class="section-title">
+            Event Results
+          </h2>
+        </div>
+
+      </div>
+
+
+      <!-- SEARCH -->
+      <div class="event-search">
+
+        <span class="search-icon">⌕</span>
+
+        <input
+          type="text"
+          id="eventSearch"
+          placeholder="Search event, student or department..."
+        >
+
+      </div>
+
+
+      <!-- EVENTS -->
+      <div class="row g-4" id="events"></div>
+
+      <div id="noResults" class="no-results" style="display:none;">
+        <div class="no-results-icon">🌼</div>
+        No results found
+      </div>
+
+
+      <!-- BUTTONS -->
+      <div class="event-buttons">
+
+        <button id="viewMoreBtn" class="onam-btn primary-btn">
+          View More
+        </button>
+
+        <button id="viewLessBtn" class="onam-btn secondary-btn">
+          View Less
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-flower">
+      ✿ ❁ ✿
+    </div>
+
+    <div class="footer-title">
+      KALIKA 2026
+    </div>
+
+    <p>
+      Designed, Developed and Maintained by IT Club MMC
+    </p>
+
+    <div class="footer-flower">
+      ✿ ❁ ✿
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
