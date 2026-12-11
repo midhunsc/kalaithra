@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ecdf">
+  <title>Kalaithra 2026 | Curtain Raiser</title>
+  <link rel="stylesheet" href="curtain.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <main class="curtain">
+    <div class="brush brush-blue" aria-hidden="true"></div>
+    <div class="brush brush-red" aria-hidden="true"></div>
+    <div class="curtain-inner">
+      <img class="curtain-college-logo" src="collegelogo.svg" alt="Mary Matha Arts and Science College logo">
+      <p class="college-name">MARY MATHA ARTS AND SCIENCE COLLEGE</p>
+      <p class="college-location">MANANTHAVADY</p>
+
+      <img class="curtain-union-logo" src="collegeunionlogo.png" alt="Aaroha College Union logo">
+      <p class="union-name">AAROHA</p>
+      <p class="union-label">COLLEGE UNION • MMC 2026–27</p>
+
+      <p class="curtain-kicker">CELEBRATING CREATIVITY • CULTURE • EXPRESSION</p>
+      <h1 class="kalaithra-word">KALAITHRA</h1>
+      <p class="kalaithra-year">2026</p>
+      <div class="art-divider"><span></span>✦<span></span></div>
+      <h2 class="tagline">Art Unites... <em>Beyond Limits...</em></h2>
+      <p class="curtain-description">A celebration of talent, imagination and the limitless spirit of art.</p>
+
+      <a class="enter-button" href="index.html?board=1" id="enterButton">
+        <span>ENTER KALAITHRA</span><b>→</b>
+      </a>
+      <p class="curtain-footer">MARY MATHA ARTS AND SCIENCE COLLEGE • MANANTHAVADY</p>
+    </div>
+    <div class="corner-note corner-left">ART • MUSIC • DANCE</div>
+    <div class="corner-note corner-right">KALAITHRA 2026</div>
+  </main>
+  <script>
+    document.getElementById("enterButton").addEventListener("click", function () {
+      sessionStorage.setItem("kalaithraEntered", "yes");
+    });
+    if (!window.KALAITHRA_CONFIG?.SHOW_CURTAIN_RAISER) {
+      window.location.replace("index.html?board=1");
+    }
+  </script>
+</body>
+</html>

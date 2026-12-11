@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b49">
+  <meta name="description" content="Kalaithra 2026 – Arts Festival scoreboard and event results of Mary Matha Arts and Science College, Mananthavady.">
+  <title>Kalaithra 2026 | Live Scoreboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script>
+    // Show the curtain raiser only when enabled and the visitor has not entered the scoreboard.
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const entered = sessionStorage.getItem("kalaithraEntered") === "yes";
+      if (window.KALAITHRA_CONFIG?.SHOW_CURTAIN_RAISER &&
+          !entered && params.get("board") !== "1") {
+        window.location.replace("curtain.html");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="paint-edge paint-edge-top" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="college-lockup">
+      <img class="college-logo" src="collegelogo.svg" alt="Mary Matha Arts and Science College logo">
+      <div>
+        <p class="college-overline">MARY MATHA ARTS AND SCIENCE COLLEGE</p>
+        <p class="college-place">MANANTHAVADY</p>
+      </div>
+    </div>
+    <div class="header-festival">
+      <img class="union-logo" src="collegeunionlogo.png" alt="Aaroha College Union logo">
+      <span class="festival-year">AAROHA • COLLEGE UNION • MMC 2026–27</span>
+      <span class="festival-name">KALAITHRA <b>2026</b></span>
+      <span class="festival-tagline">Art Unites... Beyond Limits...</span>
+    </div>
+    <div class="header-tools">
+      <span class="live-pill"><i></i> LIVE RESULTS</span>
+      <span id="lastUpdated" class="updated-text">Connecting to results…</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-strip">
+      <div class="intro-copy">
+        <span class="eyebrow">THE ARTS FESTIVAL • 2026</span>
+        <h1>Every performance.<br><em>Every point.</em> Every story.</h1>
+        <p>Follow the department championship and discover the results of individual events.</p>
+      </div>
+      <div class="art-stamp" aria-hidden="true">
+        <span class="stamp-ring">KALAITHRA</span>
+        <span class="stamp-star">✦</span>
+        <span class="stamp-small">MMC • 2026</span>
+      </div>
+    </section>
+
+    <section class="content-section scoreboard-section" aria-labelledby="scoreboardTitle">
+      <div class="section-heading">
+        <div class="section-heading-main">
+          <span class="section-index">01 / CHAMPIONSHIP</span>
+          <h2 id="scoreboardTitle">Department <em>Scoreboard</em></h2>
+          <p>The overall standings of the departments.</p>
+        </div>
+        <div class="section-aside">
+          <span class="section-icon">✦</span>
+          <span>POINTS TABLE</span>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <table class="score-table">
+          <thead>
+            <tr><th class="rank-col">RANK</th><th>DEPARTMENT</th><th class="points-col">POINTS</th></tr>
+          </thead>
+          <tbody id="scoreboard">
+            <tr><td colspan="3" class="table-message">Loading department scores…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><span class="note-star">✦</span> Standings are refreshed automatically every 30 seconds.</p>
+    </section>
+
+    <section class="content-section results-section" aria-labelledby="resultsTitle">
+      <div class="section-heading">
+        <div class="section-heading-main">
+          <span class="section-index">02 / THE WINNERS</span>
+          <h2 id="resultsTitle">Individual <em>Event Results</em></h2>
+          <p>Explore published results across the festival events.</p>
+        </div>
+        <div class="result-count" id="resultCount">0 RESULTS</div>
+      </div>
+
+      <div class="results-toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="eventSearch" placeholder="Search event, student or department…" autocomplete="off">
+          <kbd>SEARCH</kbd>
+        </label>
+        <button type="button" class="text-button" id="clearSearch">CLEAR</button>
+      </div>
+
+      <div id="events" class="event-grid">
+        <div class="loading-card">Loading published event results…</div>
+      </div>
+      <div id="noResults" class="empty-state" hidden>
+        <span class="empty-symbol">✦</span>
+        <h3>No matching results</h3>
+        <p>Try another event, student name or department.</p>
+      </div>
+      <div class="event-actions">
+        <button type="button" id="viewMoreBtn" class="outline-button" hidden>VIEW MORE <span>＋</span></button>
+        <button type="button" id="viewLessBtn" class="outline-button" hidden>VIEW LESS <span>−</span></button>
+      </div>
+      <p id="connectionMessage" class="connection-message" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brush" aria-hidden="true"></div>
+    <div class="footer-content">
+      <span class="footer-title">KALAITHRA <b>2026</b></span>
+      <span class="footer-motto">ART UNITES... BEYOND LIMITS...</span>
+      <span class="footer-credit">Designed and maintained by IT Club • Mary Matha Arts and Science College</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
