@@ -3,46 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3ecdf">
-  <title>Kalaithra 2026 | Curtain Raiser</title>
+  <meta name="theme-color" content="#100b12">
+  <title>Kalaithra 2026 | The Grand Opening</title>
   <link rel="stylesheet" href="curtain.css">
   <script src="config.js"></script>
 </head>
 <body>
-  <main class="curtain">
-    <div class="brush brush-blue" aria-hidden="true"></div>
-    <div class="brush brush-red" aria-hidden="true"></div>
-    <div class="curtain-inner">
-      <img class="curtain-college-logo" src="collegelogo.svg" alt="Mary Matha Arts and Science College logo">
-      <p class="college-name">MARY MATHA ARTS AND SCIENCE COLLEGE</p>
-      <p class="college-location">MANANTHAVADY</p>
+  <main class="opening-stage" id="openingStage">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-frame" aria-hidden="true"></div>
 
-      <img class="curtain-union-logo" src="collegeunionlogo.png" alt="Aaroha College Union logo">
-      <p class="union-name">AAROHA</p>
-      <p class="union-label">COLLEGE UNION • MMC 2026–27</p>
+    <header class="stage-header">
+      <img class="stage-college-banner" src="namebanner.png" alt="Mary Matha Arts and Science College, Mananthavady">
+      <div class="stage-union">
+        <img src="collegeunionlogo.png" alt="Aaroha College Union logo">
+        <span>AAROHA <i>•</i> COLLEGE UNION</span>
+      </div>
+    </header>
 
-      <p class="curtain-kicker">CELEBRATING CREATIVITY • CULTURE • EXPRESSION</p>
-      <h1 class="kalaithra-word">KALAITHRA</h1>
-      <p class="kalaithra-year">2026</p>
-      <div class="art-divider"><span></span>✦<span></span></div>
-      <h2 class="tagline">Art Unites... <em>Beyond Limits...</em></h2>
-      <p class="curtain-description">A celebration of talent, imagination and the limitless spirit of art.</p>
+    <section class="reveal-content" aria-live="polite">
+      <p class="reveal-overline">MARY MATHA ARTS AND SCIENCE COLLEGE • MANANTHAVADY</p>
+      <p class="reveal-kicker">THE STAGE IS SET · THE MOMENT IS HERE</p>
+      <h1 class="reveal-title">KALAITHRA</h1>
+      <div class="reveal-year"><span></span>2026<span></span></div>
+      <p class="reveal-tagline">ART UNITES <b>BEYOND LIMITS</b></p>
+      <p class="reveal-subtitle">A celebration of creativity, culture and expression.</p>
+      <a class="enter-festival" id="enterFestival" href="index.html?board=1">ENTER THE FESTIVAL <span>→</span></a>
+    </section>
 
-      <a class="enter-button" href="index.html?board=1" id="enterButton">
-        <span>ENTER KALAITHRA</span><b>→</b>
-      </a>
-      <p class="curtain-footer">MARY MATHA ARTS AND SCIENCE COLLEGE • MANANTHAVADY</p>
+    <div class="curtain-panel curtain-left" aria-hidden="true"><div class="velvet-folds"></div><div class="curtain-edge"></div></div>
+    <div class="curtain-panel curtain-right" aria-hidden="true"><div class="velvet-folds"></div><div class="curtain-edge"></div></div>
+
+    <div class="opening-prompt" id="openingPrompt">
+      <span class="prompt-line">PRESENTING</span>
+      <button class="open-curtains" id="openCurtains" type="button">
+        <span class="button-star">✦</span> OPEN THE CURTAINS <span class="button-arrow">→</span>
+      </button>
+      <span class="prompt-hint">CLICK TO BEGIN THE CELEBRATION</span>
     </div>
-    <div class="corner-note corner-left">ART • MUSIC • DANCE</div>
-    <div class="corner-note corner-right">KALAITHRA 2026</div>
+
+    <footer class="stage-footer">
+      <span>ART</span><i>✦</i><span>MUSIC</span><i>✦</i><span>DANCE</span><i>✦</i><span>CREATIVITY</span>
+    </footer>
   </main>
+
   <script>
-    document.getElementById("enterButton").addEventListener("click", function () {
-      sessionStorage.setItem("kalaithraEntered", "yes");
-    });
-    if (!window.KALAITHRA_CONFIG?.SHOW_CURTAIN_RAISER) {
-      window.location.replace("index.html?board=1");
-    }
+    (() => {
+      const stage = document.getElementById("openingStage");
+      const openButton = document.getElementById("openCurtains");
+      const enterButton = document.getElementById("enterFestival");
+      const prompt = document.getElementById("openingPrompt");
+
+      openButton.addEventListener("click", () => {
+        if (stage.classList.contains("is-opening")) return;
+        stage.classList.add("is-opening");
+        prompt.setAttribute("aria-hidden", "true");
+        openButton.disabled = true;
+      });
+
+      enterButton.addEventListener("click", () => {
+        sessionStorage.setItem("kalaithraEntered", "yes");
+      });
+
+      if (!window.KALAITHRA_CONFIG?.SHOW_CURTAIN_RAISER) {
+        window.location.replace("index.html?board=1");
+      }
+    })();
   </script>
 </body>
 </html>
