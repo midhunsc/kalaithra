@@ -713,3 +713,164 @@ body {
     animation-duration: .01ms !important;
   }
 }
+
+/* =====================================
+   IT CLUB GRAND CREDIT SECTION
+===================================== */
+
+.stage-footer {
+  position: absolute;
+  z-index: 10;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.festival-themes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: rgba(248,232,200,.7);
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.festival-themes i {
+  color: #d7b36b;
+  font-style: normal;
+}
+
+/* IT CLUB CREDIT PANEL */
+
+.it-club-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 30px;
+  min-width: 320px;
+  max-width: min(92%, 540px);
+
+  background: linear-gradient(
+    135deg,
+    rgba(38,10,17,.94),
+    rgba(91,19,35,.92),
+    rgba(38,10,17,.94)
+  );
+
+  border: 1px solid rgba(215,179,107,.65);
+
+  box-shadow:
+    0 5px 24px rgba(0,0,0,.45),
+    inset 0 0 18px rgba(215,179,107,.08);
+
+  position: relative;
+}
+
+.it-club-credit::before,
+.it-club-credit::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #d7b36b;
+  font-size: 13px;
+}
+
+.it-club-credit::before {
+  left: 12px;
+}
+
+.it-club-credit::after {
+  right: 12px;
+}
+
+.credit-label {
+  color: #d7b36b;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.credit-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.credit-name strong {
+  color: #fff0d0;
+  font: 700 22px Georgia, serif;
+  letter-spacing: 6px;
+  text-shadow: 0 0 15px rgba(215,179,107,.35);
+}
+
+.credit-star {
+  color: #d7b36b;
+  font-size: 13px;
+}
+
+.credit-department {
+  color: #f0d9ac;
+  font: 700 8px Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.credit-college {
+  color: rgba(248,232,200,.6);
+  font: 700 7px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .stage-footer {
+    bottom: 14px;
+    gap: 10px;
+  }
+
+  .festival-themes {
+    gap: 7px;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .it-club-credit {
+    min-width: 0;
+    width: min(94%, 380px);
+    padding: 10px 24px;
+  }
+
+  .credit-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .credit-name strong {
+    font-size: 18px;
+    letter-spacing: 5px;
+  }
+
+  .credit-department {
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+
+  .credit-college {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
+
