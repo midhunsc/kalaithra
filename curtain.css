@@ -24,7 +24,11 @@ body { background: #100b12; color: var(--cream); font-family: Georgia, "Times Ne
 .stage-frame::before { left: 14px; }
 .stage-frame::after { right: 14px; }
 .stage-header { position: absolute; z-index: 5; top: 34px; left: 5%; right: 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.stage-college-banner { display: block; width: min(34vw, 330px); max-height: 76px; object-fit: contain; object-position: left center; }
+.stage-college-lockup { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.stage-college-logo { display: block; width: 58px; height: 58px; object-fit: contain; flex: 0 0 58px; }
+.stage-college-name { display: flex; flex-direction: column; gap: 5px; color: #f4e5c7; font-family: Arial, Helvetica, sans-serif; }
+.stage-college-name strong { font-size: clamp(10px, 1.15vw, 14px); line-height: 1.35; letter-spacing: 1.2px; }
+.stage-college-name span { color: #d7b36b; font-size: 9px; letter-spacing: 2.4px; }
 .stage-union { display: flex; align-items: center; gap: 12px; color: #e3c98f; font: 700 10px Arial, sans-serif; letter-spacing: 2px; }
 .stage-union img { width: 46px; height: 46px; object-fit: contain; }
 .stage-union i { color: #bd8548; font-style: normal; padding: 0 3px; }
@@ -71,7 +75,10 @@ body { background: #100b12; color: var(--cream); font-family: Georgia, "Times Ne
 @media (max-width: 650px) {
   .opening-stage { padding: 120px 18px 70px; }
   .stage-header { top: 28px; left: 7%; right: 7%; }
-  .stage-college-banner { width: min(48vw, 230px); max-height: 52px; }
+  .stage-college-lockup { gap: 8px; max-width: 65%; }
+  .stage-college-logo { width: 40px; height: 40px; flex-basis: 40px; }
+  .stage-college-name strong { font-size: 8px; letter-spacing: .5px; }
+  .stage-college-name span { font-size: 7px; letter-spacing: 1px; }
   .stage-union { gap: 7px; font-size: 8px; letter-spacing: 1px; }
   .stage-union img { width: 34px; height: 34px; }
   .reveal-overline { margin-bottom: 28px; font-size: 8px; letter-spacing: 1.5px; }
