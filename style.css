@@ -27,18 +27,22 @@ body {
   background: linear-gradient(110deg, var(--navy) 0 30%, transparent 30% 68%, var(--red) 68%);
 }
 .site-header {
-  min-height: 112px; padding: 20px clamp(18px, 4vw, 64px);
-  display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 20px;
+  min-height: 150px; padding: 22px clamp(18px, 3vw, 52px);
+  display: grid; grid-template-columns: 1.45fr 1fr .8fr; align-items: center; gap: 20px;
   background: var(--paper); border-bottom: 1px solid var(--line);
 }
-.college-lockup { display: flex; align-items: center; gap: 13px; }
+.college-lockup { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .college-logo {
   display: block; width: 54px; height: 54px; flex: 0 0 54px;
   object-fit: contain; background: transparent;
 }
 .college-name-banner {
-  display: block; width: min(100%, 310px); height: auto; max-height: 76px;
-  object-fit: contain; object-position: left center;
+  display: block;
+  width: min(100%, 500px);
+  height: auto;
+  max-height: 118px;
+  object-fit: contain;
+  object-position: left center;
 }
 .union-logo {
   display: block; width: 54px; height: 48px; margin: 0 auto 3px;
@@ -59,7 +63,7 @@ body {
 .live-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--red); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
 .live-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); display: inline-block; }
 .updated-text { color: var(--muted); font-size: 10px; letter-spacing: .7px; }
-.page-shell { max-width: 1200px; margin: 0 auto; padding: 0 34px 70px; }
+.page-shell { max-width: 1200px; margin: 0 auto; padding: 26px 34px 70px; }
 .intro-strip {
   position: relative; min-height: 270px; margin: 28px 0 54px; padding: 46px 54px;
   overflow: hidden; background: var(--navy); color: var(--white);
@@ -172,14 +176,14 @@ body {
 @media (max-width: 560px) {
   .site-header { padding: 17px 16px; gap: 12px; }
   .festival-name { font-size: 24px; }
-  .college-name-banner { width: min(100%, 220px); max-height: 56px; }
+  .college-name-banner { width: min(100%, 320px); max-height: 88px; }
   .college-overline { font-size: 9px; letter-spacing: 1px; }
   .college-place { font-size: 9px; }
   .college-logo { width: 42px; height: 42px; flex-basis: 42px; }
   .union-logo { width: 44px; height: 39px; }
   .header-tools { align-items: flex-end; }
   .updated-text { font-size: 9px; }
-  .page-shell { padding: 0 14px 45px; }
+  .page-shell { padding: 20px 14px 45px; }
   .intro-strip { min-height: 235px; margin: 16px 0 40px; padding: 30px 22px; }
   .intro-copy h1 { font-size: 36px; }
   .intro-copy p { max-width: 85%; font-size: 13px; }
@@ -211,9 +215,6 @@ body {
   .college-overline { font-size: 13px; }
   .college-place { font-size: 11px; }
   .festival-name { font-size: 34px; }
-  .intro-strip { min-height: 300px; padding: 55px 65px; }
-  .intro-copy h1 { font-size: 62px; }
-  .intro-copy p { font-size: 17px; }
   .section-heading h2 { font-size: 43px; }
   .score-table th { padding: 19px 26px; font-size: 13px; }
   .score-table td { padding: 19px 26px; }
