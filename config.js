@@ -1,14 +1,17 @@
 
 window.KALAITHRA_CONFIG = {
-  // Google Apps Script Web App URL
+  // Google Apps Script Web App
   API_URL: "https://script.google.com/macros/s/AKfycbyhCgwZjMbpY1T7-WP3aWsjspQex65CwKMROvDfxsB7plhPhV-FG55ZgSfBe7osX7Dc/exec",
 
-  // Automatic refresh interval: 30 seconds
+  // Curtain raiser control
+  // true = Show grand opening
+  // false = Directly show scoreboard
+  SHOW_CURTAIN_RAISER: true,
+
+  // Automatic scoreboard refresh
   REFRESH_INTERVAL_MS: 30000,
 
-  // Number of event results initially displayed
+  // Event results display
   INITIAL_RESULTS_COUNT: 6,
-
-  // Number of additional results per click
   RESULTS_INCREMENT: 6
 };
