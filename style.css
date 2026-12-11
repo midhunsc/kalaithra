@@ -36,6 +36,10 @@ body {
   display: block; width: 54px; height: 54px; flex: 0 0 54px;
   object-fit: contain; background: transparent;
 }
+.college-name-banner {
+  display: block; width: min(100%, 310px); height: auto; max-height: 76px;
+  object-fit: contain; object-position: left center;
+}
 .union-logo {
   display: block; width: 54px; height: 48px; margin: 0 auto 3px;
   object-fit: contain;
@@ -168,6 +172,7 @@ body {
 @media (max-width: 560px) {
   .site-header { padding: 17px 16px; gap: 12px; }
   .festival-name { font-size: 24px; }
+  .college-name-banner { width: min(100%, 220px); max-height: 56px; }
   .college-overline { font-size: 9px; letter-spacing: 1px; }
   .college-place { font-size: 9px; }
   .college-logo { width: 42px; height: 42px; flex-basis: 42px; }
