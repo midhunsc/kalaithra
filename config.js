@@ -5,7 +5,7 @@
   3. Change it to false after the curtain raiser is over.
 */
 window.KALAITHRA_CONFIG = {
-  SHEET_ID: "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+  SHEET_ID: "1AONQ7VlpTrUeW3R6cAVvQI05EfrMrFBnDBDDetn0ST0",
   SHOW_CURTAIN_RAISER: true,
   REFRESH_INTERVAL_MS: 30000,
   INITIAL_RESULTS_COUNT: 6,
