@@ -1,98 +1,715 @@
+
 :root {
   --velvet: #680e20;
   --velvet-dark: #310812;
   --gold: #d7b36b;
   --cream: #f8e8c8;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
-body { background: #100b12; color: var(--cream); font-family: Georgia, "Times New Roman", serif; }
-.opening-stage {
-  position: relative; isolation: isolate; display: grid; place-items: center;
-  min-height: 100vh; min-height: 100svh; overflow: hidden;
-  padding: 110px 24px 76px;
-  background: radial-gradient(ellipse at 50% 47%, #3b1c22 0, #1b1019 43%, #09080d 100%);
-}
-.stage-glow {
-  position: absolute; z-index: -1; width: min(78vw, 1050px); aspect-ratio: 1;
-  top: 45%; left: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, rgba(224,174,91,.22), rgba(158,82,43,.08) 35%, transparent 68%);
-  opacity: 0; transition: opacity 1.5s ease 1s;
-}
-.stage-frame { position: absolute; inset: 16px; border: 1px solid rgba(215,179,107,.42); pointer-events: none; }
-.stage-frame::before, .stage-frame::after { content: "✦"; position: absolute; top: 12px; color: var(--gold); font-size: 18px; }
-.stage-frame::before { left: 14px; }
-.stage-frame::after { right: 14px; }
-.stage-header { position: absolute; z-index: 5; top: 28px; left: 4%; right: 4%; width: 92%; max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 0; }
-.stage-college-lockup { display: flex; align-items: center; gap: 13px; min-width: 0; max-width: min(62%, 620px); overflow: hidden; }
-.stage-header .stage-college-logo { display: block !important; position: static !important; width: 58px !important; height: 58px !important; min-width: 58px; max-width: 58px !important; min-height: 58px; max-height: 58px !important; object-fit: contain; flex: 0 0 58px; }
-.stage-college-name { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: 5px; color: #f4e5c7; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
-.stage-college-name strong { display: block; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(10px, 1.15vw, 14px); line-height: 1.35; letter-spacing: 1.2px; }
-.stage-college-name span { color: #d7b36b; font-size: 9px; letter-spacing: 2.4px; }
-.stage-union { display: flex; align-items: center; gap: 12px; color: #e3c98f; font: 700 10px Arial, sans-serif; letter-spacing: 2px; }
-.stage-header .stage-union img { display: block !important; position: static !important; width: 46px !important; height: 46px !important; min-width: 46px; max-width: 46px !important; min-height: 46px; max-height: 46px !important; object-fit: contain; flex: 0 0 46px; }
-.stage-union i { color: #bd8548; font-style: normal; padding: 0 3px; }
-.reveal-content { position: relative; z-index: 2; width: min(100%, 1000px); text-align: center; opacity: 0; transform: translateY(38px) scale(.94); transition: opacity 1.1s ease 1.05s, transform 1.25s cubic-bezier(.2,.8,.2,1) 1.05s; }
-.reveal-overline { margin: 0 0 42px; color: rgba(248,232,200,.75); font: 700 10px Arial, sans-serif; letter-spacing: 3px; }
-.reveal-kicker { margin: 0 0 12px; color: var(--gold); font: 700 clamp(9px, 1.4vw, 12px) Arial, sans-serif; letter-spacing: clamp(2px, .65vw, 6px); }
-.reveal-title {
-  margin: 0; color: #f8e8c8; font-size: clamp(58px, 12vw, 150px); line-height: .96;
-  font-weight: 700; letter-spacing: clamp(3px, 1.1vw, 13px);
-  text-shadow: 0 2px 0 #8b5a35, 0 5px 0 #4b2020, 0 12px 35px rgba(0,0,0,.8), 0 0 55px rgba(224,174,91,.28);
-}
-.reveal-year { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 22px 0 18px; color: var(--gold); font: 700 23px Arial, sans-serif; letter-spacing: 12px; }
-.reveal-year span { display: block; width: clamp(35px, 8vw, 110px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-.reveal-year span:last-child { transform: rotate(180deg); }
-.reveal-tagline { margin: 0; color: #f6dfb6; font: 700 12px Arial, sans-serif; letter-spacing: 4px; }
-.reveal-tagline b { color: #d9a66c; }
-.reveal-subtitle { margin: 16px 0 30px; color: rgba(248,232,200,.72); font-size: 15px; font-style: italic; }
-.enter-festival { display: inline-flex; align-items: center; gap: 24px; padding: 15px 23px; border: 1px solid rgba(215,179,107,.75); color: #f8e8c8; background: rgba(58,15,25,.72); text-decoration: none; font: 700 10px Arial, sans-serif; letter-spacing: 2px; opacity: 0; transform: translateY(12px); transition: opacity .7s ease 2.1s, transform .7s ease 2.1s, background .2s ease; }
-.enter-festival span { color: var(--gold); font-size: 17px; }
-.enter-festival:hover { background: #79182a; }
-.curtain-panel { position: absolute; z-index: 4; top: 0; bottom: 0; width: 52%; overflow: hidden; background: linear-gradient(90deg, #260710, #761329 18%, #a1263b 32%, #681021 49%, #3a0915 70%, #79172b 88%, #260710); box-shadow: inset 0 0 65px rgba(0,0,0,.65), 0 0 35px rgba(0,0,0,.55); transition: transform 2.35s cubic-bezier(.72,0,.22,1); }
-.curtain-left { left: 0; border-right: 2px solid rgba(215,179,107,.72); transform-origin: left center; }
-.curtain-right { right: 0; border-left: 2px solid rgba(215,179,107,.72); transform-origin: right center; }
-.velvet-folds { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.34) 0 3%, rgba(255,190,164,.13) 5%, rgba(0,0,0,.15) 9%, transparent 13%, rgba(0,0,0,.25) 17%); filter: blur(.3px); }
-.curtain-left .velvet-folds { transform: perspective(500px) rotateY(5deg) scaleX(1.04); }
-.curtain-right .velvet-folds { transform: perspective(500px) rotateY(-5deg) scaleX(1.04); }
-.curtain-edge { position: absolute; top: 0; bottom: 0; width: 14px; background: linear-gradient(90deg, #d9b46d, #6d411d, #f0d79b, #6b401d); box-shadow: 0 0 22px rgba(215,179,107,.35); }
-.curtain-left .curtain-edge { right: 0; }
-.curtain-right .curtain-edge { left: 0; }
-.opening-prompt { position: absolute; z-index: 6; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 15px; width: min(90%, 430px); text-align: center; transition: opacity .4s ease, transform .4s ease; }
-.prompt-line, .prompt-hint { color: #f3dba9; font: 700 9px Arial, sans-serif; letter-spacing: 4px; text-shadow: 0 2px 8px #000; }
-.prompt-hint { color: rgba(255,235,201,.75); font-size: 8px; letter-spacing: 2px; }
-.open-curtains { display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 17px 23px; border: 1px solid #e0bd79; background: linear-gradient(135deg, #4b0b1a, #871c32); color: #fff0d1; box-shadow: 0 8px 28px rgba(0,0,0,.4), inset 0 0 0 3px rgba(215,179,107,.12); cursor: pointer; font: 700 11px Arial, sans-serif; letter-spacing: 2px; }
-.open-curtains:hover { background: linear-gradient(135deg, #751329, #a52a42); }
-.button-star, .button-arrow { color: var(--gold); font-size: 16px; }
-.stage-footer { position: absolute; z-index: 5; bottom: 28px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 13px; color: rgba(248,232,200,.55); font: 700 8px Arial, sans-serif; letter-spacing: 3px; }
-.stage-footer i { color: var(--gold); font-style: normal; }
-.is-opening .curtain-left { transform: translateX(-101%); }
-.is-opening .curtain-right { transform: translateX(101%); }
-.is-opening .opening-prompt { opacity: 0; transform: translate(-50%, -45%); pointer-events: none; }
-.is-opening .reveal-content { opacity: 1; transform: translateY(0) scale(1); }
-.is-opening .stage-glow { opacity: 1; }
-.is-opening .enter-festival { opacity: 1; transform: translateY(0); }
-@media (max-width: 650px) {
-  .opening-stage { padding: 120px 18px 70px; }
-  .stage-header { top: 20px; left: 5%; right: 5%; width: 90%; gap: 10px; }
-  .stage-college-lockup { gap: 8px; max-width: 65%; }
-  .stage-header .stage-college-logo { width: 40px !important; height: 40px !important; min-width: 40px; max-width: 40px !important; min-height: 40px; max-height: 40px !important; flex-basis: 40px; }
-  .stage-college-name strong { font-size: 8px; letter-spacing: .5px; }
-  .stage-college-name span { font-size: 7px; letter-spacing: 1px; }
-  .stage-union { gap: 7px; font-size: 8px; letter-spacing: 1px; }
-  .stage-header .stage-union img { width: 34px !important; height: 34px !important; min-width: 34px; max-width: 34px !important; min-height: 34px; max-height: 34px !important; flex-basis: 34px; }
-  .reveal-overline { margin-bottom: 28px; font-size: 8px; letter-spacing: 1.5px; }
-  .reveal-title { font-size: clamp(43px, 12vw, 78px); letter-spacing: 2px; }
-  .reveal-year { margin: 16px 0; font-size: 18px; }
-  .reveal-tagline { font-size: 9px; letter-spacing: 2px; }
-  .reveal-subtitle { font-size: 13px; }
-  .stage-footer { gap: 7px; font-size: 7px; letter-spacing: 1.5px; }
-  .curtain-panel { width: 54%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+
+* {
+  box-sizing: border-box;
 }
 
-/* Defensive sizing: prevent oversized logo artwork from escaping the header. */
-.stage-header img { flex-shrink: 0; object-position: center; }
-.stage-header, .stage-header * { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #100b12;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* MAIN OPENING STAGE */
+
+.opening-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 110px 24px 125px;
+  background: radial-gradient(
+    ellipse at 50% 47%,
+    #3b1c22 0,
+    #1b1019 43%,
+    #09080d 100%
+  );
+}
+
+.stage-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(78vw, 1050px);
+  aspect-ratio: 1;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(224,174,91,.22),
+    rgba(158,82,43,.08) 35%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 1.5s ease 1s;
+}
+
+/* DECORATIVE FRAME */
+
+.stage-frame {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(215,179,107,.42);
+  pointer-events: none;
+}
+
+.stage-frame::before,
+.stage-frame::after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.stage-frame::before {
+  left: 14px;
+}
+
+.stage-frame::after {
+  right: 14px;
+}
+
+/* COLLEGE HEADER */
+
+.stage-header {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: 4%;
+  right: 4%;
+  width: 92%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.stage-college-lockup {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  max-width: min(62%, 620px);
+  overflow: hidden;
+}
+
+.stage-header .stage-college-logo {
+  display: block !important;
+  position: static !important;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  max-width: 58px !important;
+  min-height: 58px;
+  max-height: 58px !important;
+  object-fit: contain;
+  flex: 0 0 58px;
+}
+
+.stage-college-name {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #f4e5c7;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.stage-college-name strong {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(10px, 1.15vw, 14px);
+  line-height: 1.35;
+  letter-spacing: 1.2px;
+}
+
+.stage-college-name span {
+  color: #d7b36b;
+  font-size: 9px;
+  letter-spacing: 2.4px;
+}
+
+/* COLLEGE UNION LOGO */
+
+.stage-union {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e3c98f;
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.stage-header .stage-union img {
+  display: block !important;
+  position: static !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px;
+  max-width: 46px !important;
+  min-height: 46px;
+  max-height: 46px !important;
+  object-fit: contain;
+  flex: 0 0 46px;
+}
+
+.stage-union i {
+  color: #bd8548;
+  font-style: normal;
+  padding: 0 3px;
+}
+
+/* KALAITHRA REVEAL */
+
+.reveal-content {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1000px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(38px) scale(.94);
+  transition:
+    opacity 1.1s ease 1.05s,
+    transform 1.25s cubic-bezier(.2,.8,.2,1) 1.05s;
+}
+
+.reveal-overline {
+  margin: 0 0 42px;
+  color: rgba(248,232,200,.75);
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.reveal-kicker {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font: 700 clamp(9px, 1.4vw, 12px) Arial, sans-serif;
+  letter-spacing: clamp(2px, .65vw, 6px);
+}
+
+.reveal-title {
+  margin: 0;
+  color: #f8e8c8;
+  font-size: clamp(58px, 12vw, 150px);
+  line-height: .96;
+  font-weight: 700;
+  letter-spacing: clamp(3px, 1.1vw, 13px);
+  text-shadow:
+    0 2px 0 #8b5a35,
+    0 5px 0 #4b2020,
+    0 12px 35px rgba(0,0,0,.8),
+    0 0 55px rgba(224,174,91,.28);
+}
+
+.reveal-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 22px 0 18px;
+  color: var(--gold);
+  font: 700 23px Arial, sans-serif;
+  letter-spacing: 12px;
+}
+
+.reveal-year span {
+  display: block;
+  width: clamp(35px, 8vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.reveal-year span:last-child {
+  transform: rotate(180deg);
+}
+
+.reveal-tagline {
+  margin: 0;
+  color: #f6dfb6;
+  font: 700 12px Arial, sans-serif;
+  letter-spacing: 4px;
+}
+
+.reveal-tagline b {
+  color: #d9a66c;
+}
+
+.reveal-subtitle {
+  margin: 16px 0 30px;
+  color: rgba(248,232,200,.72);
+  font-size: 15px;
+  font-style: italic;
+}
+
+/* ENTER BUTTON */
+
+.enter-festival {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 23px;
+  border: 1px solid rgba(215,179,107,.75);
+  color: #f8e8c8;
+  background: rgba(58,15,25,.72);
+  text-decoration: none;
+  font: 700 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity .7s ease 2.1s,
+    transform .7s ease 2.1s,
+    background .2s ease;
+}
+
+.enter-festival span {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.enter-festival:hover {
+  background: #79182a;
+}
+
+/* VELVET CURTAINS */
+
+.curtain-panel {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #260710,
+    #761329 18%,
+    #a1263b 32%,
+    #681021 49%,
+    #3a0915 70%,
+    #79172b 88%,
+    #260710
+  );
+  box-shadow:
+    inset 0 0 65px rgba(0,0,0,.65),
+    0 0 35px rgba(0,0,0,.55);
+  transition: transform 2.35s cubic-bezier(.72,0,.22,1);
+}
+
+.curtain-left {
+  left: 0;
+  border-right: 2px solid rgba(215,179,107,.72);
+  transform-origin: left center;
+}
+
+.curtain-right {
+  right: 0;
+  border-left: 2px solid rgba(215,179,107,.72);
+  transform-origin: right center;
+}
+
+.velvet-folds {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0,0,0,.34) 0 3%,
+    rgba(255,190,164,.13) 5%,
+    rgba(0,0,0,.15) 9%,
+    transparent 13%,
+    rgba(0,0,0,.25) 17%
+  );
+  filter: blur(.3px);
+}
+
+.curtain-left .velvet-folds {
+  transform: perspective(500px) rotateY(5deg) scaleX(1.04);
+}
+
+.curtain-right .velvet-folds {
+  transform: perspective(500px) rotateY(-5deg) scaleX(1.04);
+}
+
+.curtain-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(
+    90deg,
+    #d9b46d,
+    #6d411d,
+    #f0d79b,
+    #6b401d
+  );
+  box-shadow: 0 0 22px rgba(215,179,107,.35);
+}
+
+.curtain-left .curtain-edge {
+  right: 0;
+}
+
+.curtain-right .curtain-edge {
+  left: 0;
+}
+
+/* OPENING PROMPT */
+
+.opening-prompt {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: min(90%, 430px);
+  text-align: center;
+  transition:
+    opacity .4s ease,
+    transform .4s ease;
+}
+
+.prompt-line,
+.prompt-hint {
+  color: #f3dba9;
+  font: 700 9px Arial, sans-serif;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px #000;
+}
+
+.prompt-hint {
+  color: rgba(255,235,201,.75);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.open-curtains {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 17px 23px;
+  border: 1px solid #e0bd79;
+  background: linear-gradient(135deg, #4b0b1a, #871c32);
+  color: #fff0d1;
+  box-shadow:
+    0 8px 28px rgba(0,0,0,.4),
+    inset 0 0 0 3px rgba(215,179,107,.12);
+  cursor: pointer;
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.open-curtains:hover {
+  background: linear-gradient(135deg, #751329, #a52a42);
+}
+
+.button-star,
+.button-arrow {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+/* FOOTER - FESTIVAL THEMES AND IT CLUB CREDIT */
+
+.stage-footer {
+  position: absolute;
+  z-index: 5;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  text-align: center;
+}
+
+/* ART, MUSIC, DANCE, CREATIVITY */
+
+.festival-themes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  color: rgba(248,232,200,.55);
+  font: 700 8px Arial, sans-serif;
+  letter-spacing: 3px;
+}
+
+.festival-themes i {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* IT CLUB ACKNOWLEDGEMENT */
+
+.it-club-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.it-club-credit span {
+  color: #d7b36b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.it-club-credit strong {
+  color: #f8e8c8;
+  font-size: 15px;
+  letter-spacing: 5px;
+}
+
+.it-club-credit small {
+  color: rgba(248,232,200,.55);
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+/* CURTAIN OPENING ANIMATION */
+
+.is-opening .curtain-left {
+  transform: translateX(-101%);
+}
+
+.is-opening .curtain-right {
+  transform: translateX(101%);
+}
+
+.is-opening .opening-prompt {
+  opacity: 0;
+  transform: translate(-50%, -45%);
+  pointer-events: none;
+}
+
+.is-opening .reveal-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.is-opening .stage-glow {
+  opacity: 1;
+}
+
+.is-opening .enter-festival {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+  .opening-stage {
+    padding: 120px 18px 125px;
+  }
+
+  .stage-header {
+    top: 20px;
+    left: 5%;
+    right: 5%;
+    width: 90%;
+    gap: 10px;
+  }
+
+  .stage-college-lockup {
+    gap: 8px;
+    max-width: 65%;
+  }
+
+  .stage-header .stage-college-logo {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px;
+    max-width: 40px !important;
+    min-height: 40px;
+    max-height: 40px !important;
+    flex-basis: 40px;
+  }
+
+  .stage-college-name strong {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .stage-college-name span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .stage-union {
+    gap: 7px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .stage-header .stage-union img {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+    max-width: 34px !important;
+    min-height: 34px;
+    max-height: 34px !important;
+    flex-basis: 34px;
+  }
+
+  .reveal-overline {
+    margin-bottom: 28px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .reveal-title {
+    font-size: clamp(43px, 12vw, 78px);
+    letter-spacing: 2px;
+  }
+
+  .reveal-year {
+    margin: 16px 0;
+    font-size: 18px;
+  }
+
+  .reveal-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .reveal-subtitle {
+    font-size: 13px;
+  }
+
+  .curtain-panel {
+    width: 54%;
+  }
+
+  .stage-footer {
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .festival-themes {
+    gap: 7px;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+
+  .it-club-credit span {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .it-club-credit strong {
+    font-size: 13px;
+    letter-spacing: 4px;
+  }
+
+  .it-club-credit small {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+}
+
+/* SMALL HEIGHT SCREENS / OLDER TV DISPLAYS */
+
+@media (max-height: 600px) and (min-width: 651px) {
+
+  .opening-stage {
+    padding-top: 90px;
+    padding-bottom: 105px;
+  }
+
+  .stage-header {
+    top: 16px;
+  }
+
+  .stage-header .stage-college-logo {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    max-width: 44px !important;
+    min-height: 44px;
+    max-height: 44px !important;
+    flex-basis: 44px;
+  }
+
+  .stage-header .stage-union img {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px;
+    max-width: 38px !important;
+    min-height: 38px;
+    max-height: 38px !important;
+    flex-basis: 38px;
+  }
+
+  .reveal-title {
+    font-size: clamp(55px, 10vw, 110px);
+  }
+
+  .reveal-overline {
+    margin-bottom: 18px;
+  }
+
+  .reveal-year {
+    margin: 12px 0;
+  }
+
+  .stage-footer {
+    bottom: 12px;
+    gap: 7px;
+  }
+}
+
+/* PREVENT OVERSIZED LOGOS */
+
+.stage-header img {
+  flex-shrink: 0;
+  object-position: center;
+}
+
+.stage-header,
+.stage-header * {
+  box-sizing: border-box;
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
