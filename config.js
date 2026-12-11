@@ -6,7 +6,7 @@ window.KALAITHRA_CONFIG = {
   // Curtain raiser control
   // true = Show grand opening
   // false = Directly show scoreboard
-  SHOW_CURTAIN_RAISER: false,
+  SHOW_CURTAIN_RAISER: true,
 
   // Automatic scoreboard refresh
   REFRESH_INTERVAL_MS: 30000,
