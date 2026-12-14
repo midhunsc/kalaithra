@@ -321,14 +321,23 @@
 
   async function loadEvents() {
     try {
-      const rows = await fetchSheet("events");
+      
+        const published = rows
+          .filter(eventHasPublishedStatus)
+          .sort((a, b) => {
+            const timeA = Date.parse(a.PublishedAt) || 0;
+            const timeB = Date.parse(b.PublishedAt) || 0;
+        
+            // Latest publication timestamp first.
+            if (timeA !== timeB) {
+              return timeB - timeA;
+            }
+        
+            // Fallback for events without timestamps.
+            return Number(b["Item no"] || 0) -
+                   Number(a["Item no"] || 0);
+          });
 
-      const published = rows
-        .filter(eventHasPublishedStatus)
-        .sort((a, b) =>
-          Number(b["Item no"] || 0) -
-          Number(a["Item no"] || 0)
-        );
 
       const signature = JSON.stringify(published);
 
