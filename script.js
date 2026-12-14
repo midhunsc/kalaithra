@@ -319,50 +319,54 @@
   // LOAD EVENT RESULTS
   // ------------------------------
 
-  async function loadEvents() {
-    try {
-      
-        const published = rows
-          .filter(eventHasPublishedStatus)
-          .sort((a, b) => {
-            const timeA = Date.parse(a.PublishedAt) || 0;
-            const timeB = Date.parse(b.PublishedAt) || 0;
-        
-            // Latest publication timestamp first.
-            if (timeA !== timeB) {
-              return timeB - timeA;
-            }
-        
-            // Fallback for events without timestamps.
-            return Number(b["Item no"] || 0) -
-                   Number(a["Item no"] || 0);
-          });
+  
+async function loadEvents() {
+  try {
+    // Fetch event data from Google Sheets
+    const rows = await fetchSheet("events");
 
+    // Filter published results and sort by publication time
+    const published = rows
+      .filter(eventHasPublishedStatus)
+      .sort((a, b) => {
+        const timeA = Date.parse(a.PublishedAt) || 0;
+        const timeB = Date.parse(b.PublishedAt) || 0;
 
-      const signature = JSON.stringify(published);
+        // Latest publication timestamp first
+        if (timeA !== timeB) {
+          return timeB - timeA;
+        }
 
-      if (signature !== lastEventSignature) {
-        lastEventSignature = signature;
-        allPublishedEvents = published;
-        applySearch();
-      }
+        // Fallback: higher item number first
+        return Number(b["Item no"] || 0) -
+               Number(a["Item no"] || 0);
+      });
 
-      showConnection("");
+    const signature = JSON.stringify(published);
 
-    } catch (error) {
-      console.error("Event results loading error:", error);
-
-      if (!lastEventSignature) {
-        eventsEl.innerHTML =
-          '<div class="loading-card error-text">Unable to load event results. Please check the Apps Script connection.</div>';
-      }
-
-      showConnection(
-        "Could not refresh event results. Check the Apps Script deployment.",
-        true
-      );
+    if (signature !== lastEventSignature) {
+      lastEventSignature = signature;
+      allPublishedEvents = published;
+      applySearch();
     }
+
+    showConnection("");
+
+  } catch (error) {
+    console.error("Event results loading error:", error);
+
+    if (!lastEventSignature) {
+      eventsEl.innerHTML =
+        '<div class="loading-card error-text">Unable to load event results. Please check the Apps Script connection.</div>';
+    }
+
+    showConnection(
+      "Could not refresh event results. Check the Apps Script deployment.",
+      true
+    );
   }
+}
+
 
   // ------------------------------
   // LAST UPDATED TIME
