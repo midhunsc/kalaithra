@@ -305,11 +305,11 @@
 
       if (!lastScoreSignature) {
         scoreboardEl.innerHTML =
-          '<tr><td colspan="3" class="table-message error-text">Unable to load scores. Please check the Apps Script connection.</td></tr>';
+          '<tr><td colspan="3" class="table-message error-text">Unable to load scores. Please check the connection.</td></tr>';
       }
 
       showConnection(
-        "Could not refresh the department scoreboard. Check the Apps Script deployment.",
+        "Could not refresh the department scoreboard. Check the deployment.",
         true
       );
     }
@@ -357,11 +357,11 @@ async function loadEvents() {
 
     if (!lastEventSignature) {
       eventsEl.innerHTML =
-        '<div class="loading-card error-text">Unable to load event results. Please check the Apps Script connection.</div>';
+        '<div class="loading-card error-text">Unable to load event results. Please check the connection.</div>';
     }
 
     showConnection(
-      "Could not refresh event results. Check the Apps Script deployment.",
+      "Could not refresh event results.",
       true
     );
   }
@@ -433,15 +433,15 @@ async function loadEvents() {
   if (!API_URL || !API_URL.endsWith("/exec")) {
 
     showConnection(
-      "Setup required: check the Apps Script Web App URL.",
+      "Setup required: check the Web App URL.",
       true
     );
 
     scoreboardEl.innerHTML =
-      '<tr><td colspan="3" class="table-message">Apps Script connection is not configured.</td></tr>';
+      '<tr><td colspan="3" class="table-message">connection is not configured.</td></tr>';
 
     eventsEl.innerHTML =
-      '<div class="loading-card">Please configure the Apps Script URL.</div>';
+      '<div class="loading-card">Please configure the URL.</div>';
 
   } else {
 
